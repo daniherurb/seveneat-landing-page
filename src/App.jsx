@@ -323,8 +323,8 @@ function App() {
           </div>
           <div className="text-lg md:text-xl text-gray-500 text-center md:text-start fadeInFromUp md:fadeInFromLeft dark:text-white">
             {language
-              ? "Ya sabes lo que sueles comer, pero a veces es complicado elegir y recordar cada una de esas comidas. Seveneat te permite registrar tus comidas del día a día y genera planes adaptados a tí."
-              : "You know what you usually eat, but sometimes it is hard to chose or even remember some of those meals. Seveneat allows you to register your day to day meals and it generates plans adapted to you."}
+              ? "Ya sabes lo que sueles comer, pero a veces es complicado elegir y recordar cada una de esas comidas. Seveneat te permite registrar tus comidas del día a día y genera planes adaptados a ti."
+              : "You know what you usually eat, but sometimes it is hard to choose or even remember some of those meals. Seveneat allows you to register your day-to-day meals and it generates plans adapted to you."}
           </div>
           <div className="flex flex-row gap-3 justify-center md:justify-start fadeInFromUp md:fadeInFromLeft">
             <a href={"#waitlist"}>
@@ -382,7 +382,7 @@ function App() {
             <div className="text-(--grey) text-md text-start">
               {language
                 ? "Si tuvieras que registrar las comidas una por una incluyendo todos sus ingredientes tardarías siglos. Aquí lo hacemos fácil:"
-                : "If you had to register all the meals one by one inluding every ingredient... It might take centuries. So we make it easy:"}
+                : "If you had to register all the meals one by one including every ingredient... It might take centuries. So we make it easy:"}
             </div>
             <div
               className={
@@ -419,7 +419,7 @@ function App() {
             </div>
             <div className="text-(--grey) text-md text-start">
               {language
-                ? "Aprende qué te gusta comer y cuándo. Cada cambio se registra en el algoritmo para mejorar la proxima planificación."
+                ? "Aprende qué te gusta comer y cuándo. Cada cambio se registra en el algoritmo para mejorar la próxima planificación."
                 : "Learns what you like to eat and when. Each change is registered in the algorithm to improve the next planning."}
             </div>
             <div
@@ -441,7 +441,7 @@ function App() {
                 ></FaCheck>
                 {language
                   ? "Si una comida es saludable, te será recomendada a menudo."
-                  : "If a meal is healthy, it will be sugested more often."}
+                  : "If a meal is healthy, it will be suggested more often."}
               </div>
               <div className="flex flex-row items-start gap-2 text-gray-600 dark:text-white">
                 <FaCheck
@@ -458,7 +458,7 @@ function App() {
             <div className="bg-gray-100 w-full h-[2px] rounded-4xl" />
             <div className="text-(--dark-green) text-xl font-bold dark:text-white">
               {language
-                ? "Lista de la Compra Automáticas"
+                ? "Lista de la Compra Automática"
                 : "Automatic Shopping List"}
             </div>
             <div className="text-(--grey) text-md text-start">
@@ -477,7 +477,7 @@ function App() {
                 ></FaCheck>
                 {language
                   ? "Registra los ingredientes que ya tienes con una foto."
-                  : "Register the ingredients you already have with a foto."}
+                  : "Register the ingredients you already have with a photo."}
               </div>
               <div className="flex flex-row items-start gap-2 text-gray-600 dark:text-white">
                 <FaCheck
@@ -493,7 +493,7 @@ function App() {
                 ></FaCheck>
                 {language
                   ? "Con una foto del ticket se tacharán los ingredientes de la lista."
-                  : "With a photo of the bill the inredients will be crossed out."}
+                  : "With a photo of the receipt the ingredients will be crossed out."}
               </div>
             </div>
           </div>
@@ -505,8 +505,8 @@ function App() {
             </div>
             <div className="text-(--grey) text-md text-start">
               {language
-                ? "Rastrea calorías e ingesta de proteínas sin esfuerzo. Califica tus comidas por sabor y salud, asi ajustaremos tus planes."
-                : "Track calories and protein intake effortlessly. Rate your meals for taste and healthiness, and we will adjust your plans on it"}
+                ? "Rastrea calorías e ingesta de proteínas sin esfuerzo. Califica tus comidas por sabor y salud, así ajustaremos tus planes."
+                : "Track calories and protein intake effortlessly. Rate your meals for taste and healthiness, and we will adjust your plans accordingly."}
             </div>
             <div
               className={
@@ -519,7 +519,7 @@ function App() {
                 ></FaCheck>
                 {language
                   ? "Seguimiento diario de calorías y proteínas."
-                  : "Daily calorie and proteine tracking"}
+                  : "Daily calorie and protein tracking."}
               </div>
               <div className="flex flex-row items-start gap-2 text-gray-600 dark:text-white">
                 <FaCheck
@@ -527,7 +527,7 @@ function App() {
                 ></FaCheck>
                 {language
                   ? "Podrás establecer tus propios objetivos nutritivos."
-                  : "You will be able to stablish nutrition objectives."}
+                  : "You will be able to set your own nutrition goals."}
               </div>
               <div className="flex flex-row items-start gap-2 text-gray-600 dark:text-white">
                 <FaCheck
@@ -535,7 +535,7 @@ function App() {
                 ></FaCheck>
                 {language
                   ? "Tendrás estadísticas diarias y mensuales."
-                  : "You will have montly and daily statistics."}
+                  : "You will have monthly and daily statistics."}
               </div>
             </div>
           </div>
@@ -563,7 +563,7 @@ function App() {
             </div>
             <div className="mt-5 text-md md:text-lg w-9/10 text-white text-center">
               {language
-                ? "Si los limites de la versión gratuita se te quedan cortos o si quieres más opciones:"
+                ? "Si los límites de la versión gratuita se te quedan cortos o si quieres más opciones:"
                 : "If the free limits are too short for you or if you want more features:"}
             </div>
             <div
@@ -656,7 +656,7 @@ function App() {
             ></MdDesignServices>
             {language
               ? "Y estamos trabajando en muchas más funciones..."
-              : "And we are working and many new functions..."}
+              : "And we are working on many more features..."}
           </div>
           <div className="mt-5 text-md md:text-lg w-9/10 text-white">
             {language
@@ -668,7 +668,7 @@ function App() {
               <FaClipboardCheck className="text-xl text-(--red)" />
               {language
                 ? "Importar comidas de recetas de tus redes sociales"
-                : "Import meals from social media recipees"}
+                : "Import meals from social media recipes"}
             </div>
             <div className="flex flex-row w-fit gap-2 text-white items-center">
               <FaClipboardCheck className="text-xl text-(--red)" />
@@ -690,12 +690,12 @@ function App() {
         className="flex flex-col h-fit items-center text-center pb-14"
       >
         <div className="mt-13 text-3xl font-bold md:text-4xl w-9/10 text-(--dark-green) dark:text-white">
-          {language ? "¿Cómo funciona?" : "¿How does it work?"}
+          {language ? "¿Cómo funciona?" : "How does it work?"}
         </div>
         <div className="mt-5 text-md md:text-lg w-9/10 text-(--dark-green) dark:text-white">
           {language
             ? "Con estos tres simples pasos generar planes será un paseo."
-            : "With this simple three steps you will generate plans with ease"}
+            : "With these three simple steps, generating plans will be a breeze."}
         </div>
         <div className="grid md:grid-cols-3 w-9/10 mt-10 gap-15 md:gap-3">
           <div className={"flex flex-col items-center gap-5 h-auto"}>
@@ -721,8 +721,8 @@ function App() {
               }
             >
               {language
-                ? "Comienza registrando tus comidas haciendole una foto o escribiendo su nombre. Cuantas más añadas, mejores los planes."
-                : "Start by adding your meals taking a photo or writing the name. The more you add, the beter the plans you will get."}
+                ? "Comienza registrando tus comidas haciéndoles una foto o escribiendo su nombre. Cuantas más añadas, mejores serán los planes."
+                : "Start by adding your meals by taking a photo or writing their name. The more you add, the better the plans you will get."}
             </div>
           </div>
           <div className={"flex flex-col items-center gap-5 h-auto"}>
@@ -746,8 +746,8 @@ function App() {
               }
             >
               {language
-                ? "Elige que valoras a la hora de generar un plan: Variedad, Gustos o Saludable. Ajusta tus horarios de comida."
-                : "Chose what you value when generating a plan: Variety, Preferences or Healthiness. Adjust your meal schedules."}
+                ? "Elige qué valoras a la hora de generar un plan: Variedad, Gustos o Salud. Ajusta tus horarios de comida."
+                : "Choose what you value when generating a plan: Variety, Preferences or Healthiness. Adjust your meal schedules."}
             </div>
           </div>
           <div className={"flex flex-col items-center gap-5 h-auto"}>
@@ -779,7 +779,7 @@ function App() {
       </div>
       <div className="flex flex-col h-fit items-center text-center pt-15 pb-15 p-5">
         <div className="text-3xl md:text-4xl font-bold text-(--dark-green) w-9/10 max-w-7xl dark:text-white mb-8">
-          {language ? "¿Seveneat es para tí?" : "Is Seveneat for you?"}
+          {language ? "¿Seveneat es para ti?" : "Is Seveneat for you?"}
         </div>
         <div className="grid md:grid-cols-3 w-9/10 max-w-7xl gap-8 mt-8">
           <div className="flex flex-col items-center text-center gap-4 p-6 bg-white dark:bg-(--background-dark-green) rounded-2xl shadow-lg">
@@ -789,14 +789,14 @@ function App() {
             </div>
             <div className="text-(--grey) text-md">
               {language
-                ? "Ya tienes una lista de comidas que sueles hacer, pero te es dificil recordarlas y elegir entre todas ellas. Déjaselo a Seveneat."
-                : "You already have a list of meals you usually make, but it is hard to remember them or to chose between them. Leave it to Seveneat."}
+                ? "Ya tienes una lista de comidas que sueles hacer, pero te es difícil recordarlas y elegir entre todas ellas. Déjaselo a Seveneat."
+                : "You already have a list of meals you usually make, but it is hard to remember them or to choose between them. Leave it to Seveneat."}
             </div>
           </div>
           <div className="flex flex-col items-center text-center gap-4 p-6 bg-white dark:bg-(--background-dark-green) rounded-2xl shadow-lg">
             <IoHomeOutline className="text-(--red) text-5xl" />
             <div className="text-(--dark-green) text-xl font-bold dark:text-white">
-              {language ? "Cocinas para varias personas" : "You cook for multiple people."}
+              {language ? "Cocinas para varias personas" : "You cook for multiple people"}
             </div>
             <div className="text-(--grey) text-md">
               {language
@@ -921,7 +921,7 @@ function App() {
             "flex flex-col md:flex-row md:items-center gap-8 h-auto justify-between w-9/10 mt-14"
           }
         >
-          <div className={"flex flex-col gap-2 self-star"}>
+          <div className={"flex flex-col gap-2 self-start"}>
             <div
               className={
                 "flex flex-row items-center gap-2 text-white font-bold text-2xl"
