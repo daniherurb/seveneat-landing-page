@@ -1,7 +1,25 @@
 import "./App.css";
 import { useState, useEffect } from "react";
 import logo from "./assets/logo.png";
-import screenshot from "./assets/screenshot.png";
+import shotMeals from "./assets/screenshots/meals.webp";
+import shotWeeklyPlan from "./assets/screenshots/weekly-plan.webp";
+import shotDailyNumbers from "./assets/screenshots/daily-numbers.webp";
+import shotShoppingList from "./assets/screenshots/shopping-list.webp";
+import shotAddMeals from "./assets/screenshots/add-meals.webp";
+import shotStats from "./assets/screenshots/stats.webp";
+
+const PLAY_STORE_URL =
+  "https://play.google.com/store/apps/details?id=com.gonzalinux.seveneat";
+const APP_STORE_URL = "https://apps.apple.com/app/seveneat/id6745104667";
+
+const screenshots = [
+  { src: shotAddMeals, en: "Add meals with your voice, text or a photo", es: "Añade comidas con tu voz, texto o una foto" },
+  { src: shotWeeklyPlan, en: "Your weekly meal plan", es: "Tu plan semanal de comidas" },
+  { src: shotShoppingList, en: "Automatic shopping list", es: "Lista de la compra automática" },
+  { src: shotMeals, en: "Your personal meal library", es: "Tu biblioteca personal de comidas" },
+  { src: shotDailyNumbers, en: "Daily calories and protein", es: "Calorías y proteínas diarias" },
+  { src: shotStats, en: "Progress statistics", es: "Estadísticas de progreso" },
+];
 import {
   MdKeyboardVoice,
   MdDesignServices,
@@ -18,16 +36,16 @@ import {
 } from "react-icons/io5";
 import { TbInputAi } from "react-icons/tb";
 import { FaBowlFood, FaRobot, FaClipboardCheck } from "react-icons/fa6";
-import { FaShoppingCart, FaCheck } from "react-icons/fa";
+import { FaShoppingCart, FaCheck, FaGooglePlay, FaApple } from "react-icons/fa";
 import { RiHealthBookFill } from "react-icons/ri";
 import { IoIosInfinite } from "react-icons/io";
 import { AiOutlineFieldTime } from "react-icons/ai";
 import { LuBrainCircuit, LuClipboardPlus } from "react-icons/lu";
 
-function App() {
+function App({ initialLanguage = false }) {
   const [open, setOpen] = useState(false);
   const [dark, setDark] = useState(false);
-  const [language, setLanguage] = useState(false);
+  const [language, setLanguage] = useState(initialLanguage);
   const [email, setEmail] = useState("");
   const [notification, setNotification] = useState(null);
 
@@ -219,9 +237,9 @@ function App() {
           tabIndex={0}
         />
         <div className="hidden md:flex flex-row gap-4 items-center mr-8">
-          <a href={"#waitlist"}>
+          <a href={"#download"}>
             <button className="p-3 bg-(--red) border-2 border-(--red) rounded-md text-(--white) font-bold button-animate dark:bg-(--green) dark:border-(--green)">
-              {language ? "Quiero probarlo" : "I want to try it"}
+              {language ? "Descargar app" : "Get the app"}
             </button>
           </a>
           <a href={"#learn-more"}>
@@ -248,7 +266,7 @@ function App() {
               className="sr-only peer"
               type="checkbox"
               checked={dark}
-              onClick={switchMode}
+              onChange={switchMode}
               aria-label={
                 language
                   ? dark
@@ -265,9 +283,9 @@ function App() {
       </div>
       {open && (
         <div className="min-w-50 fixed flex flex-col items-center p-3 right-2 top-21 bg-white rounded-md mr-3 mt-3 gap-2 shadow-lg md:hidden z-13 dark:bg-(--dark-green) dark:border-(--green) dark:border-3">
-          <a href={"#waitlist"} className={"w-full"}>
+          <a href={"#download"} className={"w-full"}>
             <button className="w-full p-3 bg-(--red) border-2 border-(--red) rounded-md text-(--white) font-bold button-animate dark:bg-(--green) dark:border-(--green)">
-              {language ? "Quiero probarlo" : "I want to try it"}
+              {language ? "Descargar app" : "Get the app"}
             </button>
           </a>
           <a href={"#learn-more"} className={"w-full"}>
@@ -281,7 +299,7 @@ function App() {
                 className="sr-only peer"
                 type="checkbox"
                 checked={dark}
-                onClick={switchMode}
+                onChange={switchMode}
                 aria-label={
                   language
                     ? dark
@@ -327,9 +345,9 @@ function App() {
               : "You know what you usually eat, but sometimes it is hard to choose or even remember some of those meals. Seveneat allows you to register your day-to-day meals and it generates plans adapted to you."}
           </div>
           <div className="flex flex-row gap-3 justify-center md:justify-start fadeInFromUp md:fadeInFromLeft">
-            <a href={"#waitlist"}>
+            <a href={"#download"}>
               <button className="p-4 bg-(--red) border-2 border-(--red) rounded-md text-(--white) font-bold text-lg button-animate">
-                {language ? "Quiero probarlo" : "I want to try it"}
+                {language ? "Descargar app" : "Get the app"}
               </button>
             </a>
             <a href={"#learn-more"}>
@@ -340,13 +358,13 @@ function App() {
           </div>
         </div>
         <div className="flex items-center justify-center fadeInFromDown md:fadeInFromRight">
-          <div className="bg-gray-800 w-80 h-160 rounded-[40px] m-4 p-[20px] shadow-[0_20px_40px_-10px_rgba(0,0,0,0.4)]">
-            <img
-              src={screenshot}
-              alt="Seveneat App Screenshot"
-              className="w-full h-full object-cover rounded-[20px]"
-            />
-          </div>
+          <img
+            src={shotWeeklyPlan}
+            alt={language ? "Plan semanal en la app Seveneat" : "Weekly plan in the Seveneat app"}
+            width={1080}
+            height={1920}
+            className="w-72 md:w-80 h-auto m-4 rounded-[32px] shadow-[0_20px_40px_-10px_rgba(0,0,0,0.4)]"
+          />
         </div>
       </div>
       <div className="flex flex-col h-fit items-center text-center mt-16 mb-10 p-5">
@@ -354,6 +372,19 @@ function App() {
           {language
             ? "¿Cansado de recetas que nunca harás? Organiza las que ya haces."
             : "Tired of recipes you'll never make? Organize the ones you already do."}
+        </div>
+        <div className="flex flex-row gap-5 overflow-x-auto snap-x snap-mandatory w-full max-w-7xl mt-10 px-2 pb-4">
+          {screenshots.map((shot) => (
+            <img
+              key={shot.en}
+              src={shot.src}
+              alt={language ? shot.es : shot.en}
+              width={1080}
+              height={1920}
+              loading="lazy"
+              className="w-52 md:w-60 h-auto shrink-0 snap-center rounded-3xl shadow-lg"
+            />
+          ))}
         </div>
       </div>
       <div className="flex flex-col bg-(--background-dark-green) h-fit items-center text-center mt-10 pb-8 dark:bg-(--dark-green)">
@@ -850,37 +881,87 @@ function App() {
             </div>
             <div className="text-(--grey)">
               {language
-                ? "Sí. Habrá versión gratis. Seveneat Plus son $3.99/mes y te da IA ilimitada, mejores planes, y acceso a todo lo nuevo que saquemos."
-                : "Yes. There'll be a free version. Seveneat Plus is $3.99/mo and gives you unlimited AI, better plans, and access to everything new we release."}
+                ? "Sí. La app es gratis. Seveneat Plus son $3.99/mes y te da IA ilimitada, mejores planes, y acceso a todo lo nuevo que saquemos."
+                : "Yes. The app is free. Seveneat Plus is $3.99/mo and gives you unlimited AI, better plans, and access to everything new we release."}
             </div>
           </div>
           <div className="text-left bg-white dark:bg-(--background-dark-green) p-6 rounded-2xl">
             <div className="text-(--dark-green) dark:text-white text-xl font-bold mb-3">
               {language
-                ? "¿Cuándo estará disponible?"
-                : "When will it be available?"}
+                ? "¿Dónde puedo descargarla?"
+                : "Where can I get it?"}
             </div>
             <div className="text-(--grey)">
+              {language ? "Ya está disponible en " : "It's available now on "}
+              <a
+                href={PLAY_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-(--red) font-bold underline dark:text-(--green)"
+              >
+                Google Play
+              </a>
+              {language ? " y en el " : " and the "}
+              <a
+                href={APP_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-(--red) font-bold underline dark:text-(--green)"
+              >
+                App Store
+              </a>
               {language
-                ? "Pronto. Estamos en beta ahora. Si te unes a la lista, serás de los primeros en probarla. Te avisamos por email cuando esté lista."
-                : "Soon. We're in beta now. If you join the list, you'll be among the first to try it. We'll email you when it's ready."}
+                ? ". Descárgala gratis y empieza a planificar hoy."
+                : ". Download it for free and start planning today."}
             </div>
           </div>
         </div>
       </div>
       <div className="flex flex-col bg-(--red) h-fit items-center text-center pt-15 pb-8">
         <div
-          id="waitlist"
+          id="download"
           className="scroll-mt-40 text-3xl font-bold md:text-4xl w-9/10 text-white"
         >
-          {language
-            ? "Avísame cuando se publique"
-            : "Let me know when it is published"}
+          {language ? "Descarga Seveneat ya" : "Get Seveneat now"}
         </div>
         <div className="mt-5 text-md md:text-lg w-9/10 text-white">
           {language
-            ? "Deja tu email. Serás de los primeros en probarla."
-            : "Leave your email. You'll be among the first to try it."}
+            ? "Gratis para Android y iPhone. Empieza a planificar con tus propias comidas."
+            : "Free for Android and iPhone. Start planning with your own meals."}
+        </div>
+        <div className="mt-8 flex flex-col sm:flex-row gap-4 items-center">
+          <a
+            href={APP_STORE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-56 flex flex-row items-center gap-3 px-6 py-3 bg-black text-white rounded-xl border-2 border-white button-animate"
+          >
+            <FaApple className="text-3xl" />
+            <span className="flex flex-col items-start leading-tight">
+              <span className="text-xs">{language ? "DESCÁRGALA EN EL" : "DOWNLOAD ON THE"}</span>
+              <span className="text-xl font-bold">App Store</span>
+            </span>
+          </a>
+          <a
+            href={PLAY_STORE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-56 flex flex-row items-center gap-3 px-6 py-3 bg-black text-white rounded-xl border-2 border-white button-animate"
+          >
+            <FaGooglePlay className="text-3xl" />
+            <span className="flex flex-col items-start leading-tight">
+              <span className="text-xs">{language ? "DISPONIBLE EN" : "GET IT ON"}</span>
+              <span className="text-xl font-bold">Google Play</span>
+            </span>
+          </a>
+        </div>
+        <div className="mt-14 text-2xl font-bold w-9/10 text-white">
+          {language ? "Entérate de las novedades" : "Stay in the loop"}
+        </div>
+        <div className="mt-3 text-md md:text-lg w-9/10 text-white">
+          {language
+            ? "Deja tu email y te contaremos las nuevas funciones antes que nadie."
+            : "Leave your email and you'll hear about new features before anyone else."}
         </div>
         <div className={"flex flex-col md:flex-row gap-5 items-center mt-12"}>
           <input
@@ -898,21 +979,16 @@ function App() {
             onClick={joinWaitlist}
             className="h-fit md:h-fit p-3 md:p-4 w-fit bg-(--green) border-2 border-(--green) rounded-md text-(--white) font-bold text-md button-animate red-shadow"
           >
-            {language ? "Avísame" : "Notify me"}
+            {language ? "Suscribirme" : "Subscribe"}
           </button>
         </div>
-        <div className="mt-8 text-md md:text-lg w-9/10 text-white">
-          {language
-            ? "Te avisamos por email cuando esté listo"
-            : "We'll email you when it's ready"}
-        </div>
         <div
-          className={"flex flex-row text-white items-center text-sm gap-1 mt-1"}
+          className={"flex flex-row text-white items-center text-sm gap-1 mt-6"}
         >
           <MdOutlineEmail></MdOutlineEmail>
           {language
-            ? "Notificación de lanzamiento por correo"
-            : "Launch notification via email"}
+            ? "Solo novedades de la app. Nada de spam."
+            : "Only app news. No spam."}
         </div>
       </div>
       <div className="flex flex-col bg-(--dark-green) h-fit items-center">
@@ -949,6 +1025,12 @@ function App() {
                 rel="noopener noreferrer"
               >
                 {language ? "Política de Privacidad" : "Privacy Policy"}
+              </a>
+              <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">
+                Google Play
+              </a>
+              <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">
+                App Store
               </a>
               <a
                 href={"https://x.com/gonzalinux00"}
