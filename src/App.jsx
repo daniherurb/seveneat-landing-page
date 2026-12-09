@@ -1,24 +1,31 @@
 import "./App.css";
 import { useState, useEffect } from "react";
 import logo from "./assets/logo.png";
-import shotMeals from "./assets/screenshots/meals.webp";
-import shotWeeklyPlan from "./assets/screenshots/weekly-plan.webp";
-import shotDailyNumbers from "./assets/screenshots/daily-numbers.webp";
-import shotShoppingList from "./assets/screenshots/shopping-list.webp";
-import shotAddMeals from "./assets/screenshots/add-meals.webp";
-import shotStats from "./assets/screenshots/stats.webp";
+import shotMealsEn from "./assets/screenshots/en/meals.webp";
+import shotWeeklyPlanEn from "./assets/screenshots/en/weekly-plan.webp";
+import shotDailyNumbersEn from "./assets/screenshots/en/daily-numbers.webp";
+import shotShoppingListEn from "./assets/screenshots/en/shopping-list.webp";
+import shotAddMealsEn from "./assets/screenshots/en/add-meals.webp";
+import shotStatsEn from "./assets/screenshots/en/stats.webp";
+import shotMealsEs from "./assets/screenshots/es/meals.webp";
+import shotWeeklyPlanEs from "./assets/screenshots/es/weekly-plan.webp";
+import shotDailyNumbersEs from "./assets/screenshots/es/daily-numbers.webp";
+import shotShoppingListEs from "./assets/screenshots/es/shopping-list.webp";
+import shotAddMealsEs from "./assets/screenshots/es/add-meals.webp";
+import shotStatsEs from "./assets/screenshots/es/stats.webp";
 
 const PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=com.gonzalinux.seveneat";
 const APP_STORE_URL = "https://apps.apple.com/app/seveneat/id6745104667";
 
+// Store screenshots in both languages (from the Google Play listing).
 const screenshots = [
-  { src: shotAddMeals, en: "Add meals with your voice, text or a photo", es: "Añade comidas con tu voz, texto o una foto" },
-  { src: shotWeeklyPlan, en: "Your weekly meal plan", es: "Tu plan semanal de comidas" },
-  { src: shotShoppingList, en: "Automatic shopping list", es: "Lista de la compra automática" },
-  { src: shotMeals, en: "Your personal meal library", es: "Tu biblioteca personal de comidas" },
-  { src: shotDailyNumbers, en: "Daily calories and protein", es: "Calorías y proteínas diarias" },
-  { src: shotStats, en: "Progress statistics", es: "Estadísticas de progreso" },
+  { srcEn: shotAddMealsEn, srcEs: shotAddMealsEs, en: "Add meals with your voice, text or a photo", es: "Añade comidas con tu voz, texto o una foto" },
+  { srcEn: shotWeeklyPlanEn, srcEs: shotWeeklyPlanEs, en: "Your weekly meal plan", es: "Tu plan semanal de comidas" },
+  { srcEn: shotShoppingListEn, srcEs: shotShoppingListEs, en: "Automatic shopping list", es: "Lista de la compra automática" },
+  { srcEn: shotMealsEn, srcEs: shotMealsEs, en: "Your personal meal library", es: "Tu biblioteca personal de comidas" },
+  { srcEn: shotDailyNumbersEn, srcEs: shotDailyNumbersEs, en: "Daily calories and protein", es: "Calorías y proteínas diarias" },
+  { srcEn: shotStatsEn, srcEs: shotStatsEs, en: "Progress statistics", es: "Estadísticas de progreso" },
 ];
 import {
   MdKeyboardVoice,
@@ -359,7 +366,7 @@ function App({ initialLanguage = false }) {
         </div>
         <div className="flex items-center justify-center fadeInFromDown md:fadeInFromRight">
           <img
-            src={shotWeeklyPlan}
+            src={language ? shotWeeklyPlanEs : shotWeeklyPlanEn}
             alt={language ? "Plan semanal en la app Seveneat" : "Weekly plan in the Seveneat app"}
             width={1080}
             height={1920}
@@ -377,7 +384,7 @@ function App({ initialLanguage = false }) {
           {screenshots.map((shot) => (
             <img
               key={shot.en}
-              src={shot.src}
+              src={language ? shot.srcEs : shot.srcEn}
               alt={language ? shot.es : shot.en}
               width={1080}
               height={1920}
