@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
-import { resolve } from 'path'
+import { fileURLToPath } from 'node:url'
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -9,8 +9,8 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
-        main: resolve(__dirname, 'index.html'),
-        es: resolve(__dirname, 'es.html'),
+        main: fileURLToPath(new URL('./index.html', import.meta.url)),
+        es: fileURLToPath(new URL('./es.html', import.meta.url)),
       },
     },
   },

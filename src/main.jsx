@@ -6,7 +6,7 @@ import App from './App.jsx'
 const rootElement = document.getElementById('root')
 const app = (
   <StrictMode>
-    <App initialLanguage={rootElement.dataset.lang === 'es'} />
+    <App language={rootElement.dataset.lang === 'es'} />
   </StrictMode>
 )
 

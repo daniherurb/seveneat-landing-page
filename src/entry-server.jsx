@@ -6,7 +6,7 @@ import App from "./App.jsx";
 export function render(lang) {
   return renderToString(
     <StrictMode>
-      <App initialLanguage={lang === "es"} />
+      <App language={lang === "es"} />
     </StrictMode>,
   );
 }
